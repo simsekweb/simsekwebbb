@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-brand: #0B0B0C;
+  --color-brand-accent: #D4AF37; /* Vibrant Premium Gold */
+  --color-paper: #F3F4F6; /* Premium Elegant Light Off-Gray (Kırık Gri) */
+  --color-ink: #0B0B0C; /* Sharp Deep Midnight Pitch-Ink */
+  --color-muted: #64748B;
+}
+
+[data-theme='aura'] {
+  --color-brand: #090D1A;
+  --color-brand-accent: #0052FF; /* High-contrast Electric Blue */
+  --color-paper: #F8FAFC; /* Clean Slate-tinted Royal Shell */
+  --color-ink: #0F172A; /* Midnight Slate */
+  --color-muted: #64748B;
+}
+
+[data-theme='vital'] {
+  --color-brand: #180B10;
+  --color-brand-accent: #FF1A53; /* Intense High-Contrast Crimson Rose */
+  --color-paper: #FCFAF9; /* Premium Ivory Warm tint */
+  --color-ink: #180B10; /* Deep Ink */
+  --color-muted: #7E6B71;
+}
+
+[data-theme='monolith'] {
+  --color-brand: #FFFFFF;
+  --color-brand-accent: #FFB800; /* High-intensity Electric Sunset Gold */
+  --color-paper: #060608; /* Obsidian Infinite Deep Space Dark Room */
+  --color-ink: #FAFAFA; /* Bright clean reader white text */
+  --color-muted: #A1A1AA;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-paper text-ink selection:bg-brand/10 transition-colors duration-700 cursor-default;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight text-brand leading-[1.1];
+  }
+}
+
+.text-stroke {
+  -webkit-text-stroke: 1px black;
+  color: transparent;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.bg-brand {
+  background-color: var(--color-brand);
+}
+
+.text-brand {
+  color: var(--color-brand);
+}
+
+.bg-brand-accent {
+  background-color: var(--color-brand-accent);
+}
+
+.text-brand-accent {
+  color: var(--color-brand-accent);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-neutral-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-neutral-200 rounded-full hover:bg-neutral-300 transition-colors;
+}

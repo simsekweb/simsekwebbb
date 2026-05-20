@@ -1,0 +1,8 @@
+{
+  "name": "Simsekweb Tasarım",
+  "description": "2007'den beri kurumsal web tasarım, e-ticaret, logo ve SEO çözümleri sunan profesyonel dijital ajans. Kullanıcı dostu ve SEO odaklı modern web siteleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
